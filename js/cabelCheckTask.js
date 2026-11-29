@@ -45,6 +45,21 @@ const OuterCover_Шв = new CabelPart("Шв", "поливинилхлоридн�
 const OuterCover_н = new CabelPart("н", "негорючий (негорючий состав, пряжа из штапельрованного стекловолокна)");
 const OuterCover_Г = new CabelPart("Г", "без наружного покрова");
 
+//вид изоляции и допустимые оболочки (учебное пособие 2014 г., табл. 2.2; так же расшифровывает CableMarking)
+const ISOLATE_PAPER = [Isolate_Б, Isolate_Ц, Isolate__В];
+const ISOLATE_RUBBER = [Isolate_Р];
+function AllowedCovers(isolate) {
+    if (ISOLATE_PAPER.includes(isolate)) return [Cover_А, Cover_С];
+    if (ISOLATE_RUBBER.includes(isolate)) return [Cover_В, Cover_С, Cover_Н];
+    return [Cover_А, Cover_СТ, Cover_В, Cover_П];
+}
+
+//задать правильный вариант (для генерации кабелей современной конструкции)
+function SetCorrectOption(task, optionObject) {
+    task.CorrectOptionObject = optionObject;
+    task.CorrectOption = optionObject.Description;
+}
+
 class CabelThreadTask extends OneInManyTest {
     CorrectOptionObject;
 
@@ -98,7 +113,7 @@ class CabelIsolateTask extends OneInManyTest {
 class CabelCoverTask extends OneInManyTest {
     CorrectOptionObject;
 
-    constructor(containerId) {
+    constructor(containerId, allowedObjects = null) {
         let optionsObjects = [
             Cover_А,
             Cover_СТ,
@@ -111,7 +126,7 @@ class CabelCoverTask extends OneInManyTest {
             return item.Description;
         })
         super(containerId, options, "");
-        this.CorrectOptionObject = GetRandom(optionsObjects);
+        this.CorrectOptionObject = GetRandom(allowedObjects ?? optionsObjects);
         this.CorrectOption = this.CorrectOptionObject.Description;
     }
 

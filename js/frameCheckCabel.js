@@ -2,27 +2,36 @@ class FrameCheckCabel extends Frame {
     Tasks = [];
 
     Init() {
-        //маркировка
+        //маркировка: половина кабелей - современной конструкции (ПВХ, сшитый ПЭ или резина: ВВГ, ВБбШв и т.п.),
+        //остальные - из любых сочетаний элементов; сочетания изоляции и оболочки - как в CableMarking
+        const modern = Math.random() < 0.5;
+
         let cabelThreadTask = new CabelThreadTask("spanCabelThreadTask");
         let sThread = cabelThreadTask.CorrectOptionObject.Marks;
         let cabelIsolateTask = new CabelIsolateTask("spanCabelIsolateTask");
-        let sIsolate = cabelIsolateTask.CorrectOptionObject.Marks;
-        let cabelCoverTask = new CabelCoverTask("spanCabelCoverTask");
+        if (modern) SetCorrectOption(cabelIsolateTask, GetRandom([Isolate_В, Isolate_Пв, Isolate_Пвс, Isolate_Р]));
+        const isolate = cabelIsolateTask.CorrectOptionObject;
+        let sIsolate = isolate.Marks;
+        const modernCovers = isolate == Isolate_Р ? [Cover_В, Cover_Н] : [Cover_В];
+        let cabelCoverTask = new CabelCoverTask("spanCabelCoverTask", modern ? modernCovers : AllowedCovers(isolate));
         let sCover = cabelCoverTask.CorrectOptionObject.Marks;
         let cabelBronTask = new CabelBronTask("spanCabelBronTask");
+        if (modern) SetCorrectOption(cabelBronTask, GetRandom([Bron_н, Bron_Б]));
         let sBron = cabelBronTask.CorrectOptionObject.Marks;
         let sUnderBron = "";
-        let sOuterCover = "";
+        let sOuterCover = "Г"; //у небронированных кабелей - без наружного покрова
 
         this.Tasks = [cabelThreadTask, cabelIsolateTask, cabelCoverTask, cabelBronTask];
 
         if (sBron != "") {
             let cabelUnderBronTask = new CabelUnderBronTask("spanCabelUnderBronTask");
+            if (modern) SetCorrectOption(cabelUnderBronTask, UnderBron_б);
             sUnderBron = cabelUnderBronTask.CorrectOptionObject.Marks;
             document.getElementById("divCabelUnderBronTask").hidden = false;
             this.Tasks.push(cabelUnderBronTask);
 
             let cabelOuterCoverTask = new CabelOuterCoverTask("spanCabelOuterCoverTask");
+            if (modern) SetCorrectOption(cabelOuterCoverTask, OuterCover_Шв);
             sOuterCover = cabelOuterCoverTask.CorrectOptionObject.Marks;
             document.getElementById("divCabelOuterCoverTask").hidden = false;
             this.Tasks.push(cabelOuterCoverTask);
