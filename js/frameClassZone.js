@@ -8,7 +8,7 @@ class FrameClassZone extends Frame {
         }
         let doc = PUE;
         let classZone = "В-Iг";
-        if (frame.DateFromWorking >= new Date(2009, 5, 1)) {
+        if (frame.DateFromWorking >= new Date(2009, 4, 1)) { //ФЗ-123 вступил в силу 01.05.2009
             doc = FZ123;
             classZone = "2";
         }
